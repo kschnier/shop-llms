@@ -1,0 +1,290 @@
+ #AuthType Basic
+ #AuthName "NaturaGart Entwicklung"
+ #AuthUserFile /data/www/www.naturagart.de/public/oxid/current/.htpasswd
+ #Require valid-user
+
+<IfModule mod_rewrite.c>
+
+    Options +FollowSymLinks
+    RewriteEngine On
+    RewriteBase /
+
+    # Canonical Host: naturagart.de -> www.naturagart.de
+    # Verhindert CORS-Fehler (Frontend-JS ruft www.naturagart.de) und
+    # Duplicate Content. MUSS vor allen anderen RewriteRules stehen.
+    RewriteCond %{HTTP_HOST} ^naturagart\.de$ [NC]
+    RewriteRule ^(.*)$ https://www.naturagart.de/$1 [R=301,L]
+
+RewriteRule ^NaturaGart-Park/Veranstaltungen/Abendbuffet-an-der-Tempelbucht/Abendbuffet-unter-Palmen\.html$ https://www.naturagart.de/NaturaGart-Park/Veranstaltungen/Abendbuffet-unter-Palmen.html [R=301,L]
+RewriteRule ^NaturaGart-Park/Veranstaltungen/Candle-Light-Dinner-im-Kaltwasseraquarium-/Candle-Light-Dinner\.html$ https://www.naturagart.de/NaturaGart-Park/Veranstaltungen/Candle-Light-Dinner.html [R=301,L]
+RewriteRule ^Pflanzen/Fruehlingsblueher/Wild--und-Gartentulpen/Triumphtulpe-Spryng-Break-50-Stueck\.html$ https://naturagart.de/Pflanzen/Fruehlingsblueher/Blumenzwiebeln/Triumphtulpe-Spryng-Break-50-Stueck.html [R=301,L]
+RewriteRule ^Videos/Teiche-richtig-bauen/Uferband-/Bodenanker\.html$ https://naturagart.de/Teiche/Bau-des-Teichufers/Uferbau-Produkte-Teichufer-sichern-abdichten-und-bepflanzen/Bodenanker.html [R=301,L]
+
+    RewriteRule ^graphql/?$    widget.php?cl=graphql&skipSession=1   [QSA,NC,L]
+
+    RewriteRule ^startseite/?$ / [R=301,L]
+
+    RewriteCond %{REQUEST_URI}     config\.inc\.php [NC]
+    RewriteRule ^config\.inc\.php  index\.php       [R=301,L]
+
+    RewriteCond %{REQUEST_URI} setup   [NC]
+    RewriteRule ^setup(.*)$    Setup$1 [R=301,L]
+
+    RewriteCond %{REQUEST_METHOD} ^(TRACE|TRACK)
+    RewriteRule .* - [F]
+
+    RewriteCond %{REQUEST_URI} oxseo\.php$
+    RewriteCond %{QUERY_STRING} mod_rewrite_module_is=off
+    RewriteRule oxseo\.php$ oxseo.php?mod_rewrite_module_is=on [L]
+
+    # Secure file access (uploads, videos) - authenticated via getsecure.php
+    RewriteCond %{REQUEST_URI} ^/secure/
+    RewriteRule ^secure/(.*)$ getsecure.php [L]
+
+    RewriteCond %{REQUEST_URI} !^(\/admin\/|\/Core\/|\/Application\/|\/export\/|\/modules\/|\/out\/|\/Setup\/|\/tmp\/|\/views\/)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule !(\.html|\/|\.jpe?g|\.css|\.pdf|\.doc|\.gif|\.png|\.webp|\.js|\.htc|\.svg)$ %{REQUEST_URI}/ [NC,R=301,L]
+
+    RewriteCond %{REQUEST_URI} !^(\/admin\/|\/Core\/|\/Application\/|\/export\/|\/modules\/|\/out\/|\/Setup\/|\/tmp\/|\/views\/)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule (\.html|\/)$ oxseo.php
+
+
+    RewriteCond %{REQUEST_URI} (\/out\/pictures\/generated\/)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule (\.jpe?g|\.gif|\.png|\.webp|\.svg)$ getimg.php [NC]
+    
+    # Secure file access (uploads, videos) - authenticated via getsecure.php
+   # RewriteCond %{REQUEST_URI} ^/secure/
+   # RewriteRule ^secure/(.*)$ getsecure.php [L]
+
+    RewriteRule ^(vendor/) - [F,L,NC]
+    RewriteRule ^migration - [R=403,L]
+</IfModule>
+
+# disabling log file access from outside
+<FilesMatch "(EXCEPTION_LOG\.txt|\.log|\.tpl|pkg\.rev|\.ini|pkg\.info|\.pem|composer\.json|composer\.lock|test_config\.yml)$">
+   <IfModule mod_authz_core.c>
+       Require all denied
+   </IfModule>
+   <IfModule !mod_authz_core.c>
+       Order allow,deny
+       Deny from all
+   </IfModule>
+</FilesMatch>
+
+# Prevent .ht* files from being sent to outside requests
+<Files ~ "^\.ht">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</Files>
+
+Options -Indexes
+DirectoryIndex index.php index.html
+
+# ============================================================
+# NaturaGart � URL-Bereinigung nach Relaunch
+# Automatische Korrekturen: Doppel-/Mehrfach-Bindestriche und
+# abschlie�ende Bindestriche in URLs ? 301-Weiterleitungen
+# Generiert: 2026-04-18 | 95 Regeln
+# ============================================================
+# Einbinden in vorhandene .htaccess (nach RewriteEngine On)
+# oder als eigenst�ndigen Block einf�gen.
+# Hinweis: mod_alias "Redirect"-Direktiven ben�tigen KEIN
+# RewriteEngine. Sie funktionieren unabh�ngig davon.
+# ============================================================
+
+Redirect 301 /shop/Versand-und-Kosten/ https://www.naturagart.de/Versand-und-Zahlung/
+Redirect 301 /shop/AGB/ https://www.naturagart.de/AGB/
+
+Redirect 301 /Infos/Gutscheine-und-Geschenk-Ideen/Tauchgutscheine-fuer-die-Unterwasserwelt---Einsteiger--Schnupper--Erlebnistauchgaenge-verschenken/ https://www.naturagart.de/Infos/Gutscheine-und-Geschenk-Ideen/Tauchgutscheine-fuer-die-Unterwasserwelt-Einsteiger-Schnupper-Erlebnistauchgaenge-verschenken/
+Redirect 301 /Infos/Gutscheine-und-Geschenk-Ideen/Veranstaltungsgutscheine---Seminare-Erlebnisse-Fuehrungen-verschenken/ https://www.naturagart.de/Infos/Gutscheine-und-Geschenk-Ideen/Veranstaltungsgutscheine-Seminare-Erlebnisse-Fuehrungen-verschenken/
+Redirect 301 /Infos/Gutscheine-und-Geschenk-Ideen/Wertgutscheine-von-NaturaGart---Das-flexible-Geschenk-fuer-Teich-Garten-Erlebnisse/ https://www.naturagart.de/Infos/Gutscheine-und-Geschenk-Ideen/Wertgutscheine-von-NaturaGart-Das-flexible-Geschenk-fuer-Teich-Garten-Erlebnisse/
+Redirect 301 /Infos/NaturaGart-Aktuell/Besuch-im-NaturaGart-Park-/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Besuch-im-NaturaGart-Park/
+Redirect 301 /Infos/NaturaGart-Aktuell/Cafe-Seerose-/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Cafe-Seerose/
+Redirect 301 /Infos/NaturaGart-Aktuell/Draussen-wohnen---Holz-Pavillons/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Draussen-wohnen-Holz-Pavillons/
+Redirect 301 /Infos/NaturaGart-Aktuell/Ein-Schwimmteich---Von-der-Idee-bis-zur-Verwirklichung/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Ein-Schwimmteich-Von-der-Idee-bis-zur-Verwirklichung/
+Redirect 301 /Infos/NaturaGart-Aktuell/Endlich-Fruehling---Bluetenpracht-im-NaturaGart-Park/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Endlich-Fruehling-Bluetenpracht-im-NaturaGart-Park/
+Redirect 301 /Infos/NaturaGart-Aktuell/Gartenteich-Schwimmteich-oder-Fischteich---Abdichtungs-Konzept-und-Teichufergestaltung/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Gartenteich-Schwimmteich-oder-Fischteich-Abdichtungs-Konzept-und-Teichufergestaltung/
+Redirect 301 /Infos/NaturaGart-Aktuell/Geschenkgutscheine-/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Geschenkgutscheine/
+Redirect 301 /Infos/NaturaGart-Aktuell/Jetzt-im-Versand---der-NaturaGart-Katalog-2015/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Jetzt-im-Versand-der-NaturaGart-Katalog-2015/
+Redirect 301 /Infos/NaturaGart-Aktuell/Kein-Gartenteich-ohne-Pflanzen---Teil-1/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Kein-Gartenteich-ohne-Pflanzen-Teil-1/
+Redirect 301 /Infos/NaturaGart-Aktuell/Kein-Gartenteich-ohne-Pflanzen---Teil-5/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Kein-Gartenteich-ohne-Pflanzen-Teil-5/
+Redirect 301 /Infos/NaturaGart-Aktuell/Miniteich-/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Miniteich/
+Redirect 301 /Infos/NaturaGart-Aktuell/NaturaGart-Schwimmteich---Paradies-fuer-Stoere/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/NaturaGart-Schwimmteich-Paradies-fuer-Stoere/
+Redirect 301 /Infos/NaturaGart-Aktuell/NaturaGart-Teichfolie---Haltbarkeit-Check-Liste-Fragen/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/NaturaGart-Teichfolie-Haltbarkeit-Check-Liste-Fragen/
+Redirect 301 /Infos/NaturaGart-Aktuell/NaturaGart-Teichfolie---Hintergrund-Info-2/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/NaturaGart-Teichfolie-Hintergrund-Info-2/
+Redirect 301 /Infos/NaturaGart-Aktuell/NaturaGart-Treff-die-Teich--und-Gartenmesse/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/NaturaGart-Treff-die-Teich-und-Gartenmesse/
+Redirect 301 /Infos/NaturaGart-Aktuell/Orchideen-Kartierung-im-NaturaGart-Park---von-Knabenkraeutern-und-Fingerwurzen/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Orchideen-Kartierung-im-NaturaGart-Park-von-Knabenkraeutern-und-Fingerwurzen/
+Redirect 301 /Infos/NaturaGart-Aktuell/Pumpen--und-Filterschaechte/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Pumpen-und-Filterschaechte/
+Redirect 301 /Infos/NaturaGart-Aktuell/Reparaturspachtel-/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Reparaturspachtel/
+Redirect 301 /Infos/NaturaGart-Aktuell/Riesenfisch-auf-der-Jagd---2-m-langer-Stoer-nimmt-das-Maul-zu-voll/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Riesenfisch-auf-der-Jagd-2-m-langer-Stoer-nimmt-das-Maul-zu-voll/
+Redirect 301 /Infos/NaturaGart-Aktuell/Schwimmteich-Basis-Wissen-/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Schwimmteich-Basis-Wissen/
+Redirect 301 /Infos/NaturaGart-Aktuell/Schwimmteich-Bauanleitung-/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Schwimmteich-Bauanleitung/
+Redirect 301 /Infos/NaturaGart-Aktuell/Schwimmteich-bauen---mit-der-Verbundmatte-von-NaturaGart/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Schwimmteich-bauen-mit-der-Verbundmatte-von-NaturaGart/
+Redirect 301 /Infos/NaturaGart-Aktuell/Schwimmteich-Selbstbau-/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Schwimmteich-Selbstbau/
+Redirect 301 /Infos/NaturaGart-Aktuell/Schwimmteiche---Planung-und-Bau-Die-NaturaGart-Spezial---Schwimmteich-Bauanleitung/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Schwimmteiche-Planung-und-Bau-Die-NaturaGart-Spezial-Schwimmteich-Bauanleitung/
+Redirect 301 /Infos/NaturaGart-Aktuell/Sediment-am-Teichboden---Duenger-fuer-Algen/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Sediment-am-Teichboden-Duenger-fuer-Algen/
+Redirect 301 /Infos/NaturaGart-Aktuell/Stabile-Teiche-/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Stabile-Teiche/
+Redirect 301 /Infos/NaturaGart-Aktuell/Stege---die-Nahtstelle-zur-Natur/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Stege-die-Nahtstelle-zur-Natur/
+Redirect 301 /Infos/NaturaGart-Aktuell/Teiche-planen-bauen-pflegen---Tipp-1/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Teiche-planen-bauen-pflegen-Tipp-1/
+Redirect 301 /Infos/NaturaGart-Aktuell/Teiche-planen-bauen-pflegen---Tipp-10/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Teiche-planen-bauen-pflegen-Tipp-10/
+Redirect 301 /Infos/NaturaGart-Aktuell/Teiche-planen-bauen-pflegen---Tipp-12/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Teiche-planen-bauen-pflegen-Tipp-12/
+Redirect 301 /Infos/NaturaGart-Aktuell/Teiche-planen-bauen-pflegen---Tipp-14/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Teiche-planen-bauen-pflegen-Tipp-14/
+Redirect 301 /Infos/NaturaGart-Aktuell/Teiche-planen-bauen-pflegen---Tipp-18/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Teiche-planen-bauen-pflegen-Tipp-18/
+Redirect 301 /Infos/NaturaGart-Aktuell/Teiche-planen-bauen-pflegen---Tipp-19/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Teiche-planen-bauen-pflegen-Tipp-19/
+Redirect 301 /Infos/NaturaGart-Aktuell/Teiche-planen-bauen-pflegen---Tipp-3/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Teiche-planen-bauen-pflegen-Tipp-3/
+Redirect 301 /Infos/NaturaGart-Aktuell/Teiche-planen-bauen-pflegen---Tipp-4/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Teiche-planen-bauen-pflegen-Tipp-4/
+Redirect 301 /Infos/NaturaGart-Aktuell/Teiche-planen-bauen-pflegen---Tipp-7/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Teiche-planen-bauen-pflegen-Tipp-7/
+Redirect 301 /Infos/NaturaGart-Aktuell/Teichfolie--/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Teichfolie/
+Redirect 301 /Infos/NaturaGart-Aktuell/Teichfolie-/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Teichfolie/
+Redirect 301 /Infos/NaturaGart-Aktuell/Teichpflanzen---Die-Pflanzanleitung-von-NaturaGart/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Teichpflanzen-Die-Pflanzanleitung-von-NaturaGart/
+Redirect 301 /Infos/NaturaGart-Aktuell/Teichpflanzen---Teich-Umfeld-Sortimente/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Teichpflanzen-Teich-Umfeld-Sortimente/
+Redirect 301 /Infos/NaturaGart-Aktuell/Teichpflege-Seminar-/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Teichpflege-Seminar/
+Redirect 301 /Infos/NaturaGart-Aktuell/Teichpumpen-/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Teichpumpen/
+Redirect 301 /Infos/NaturaGart-Aktuell/Teichskimmer-/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Teichskimmer/
+Redirect 301 /Infos/NaturaGart-Aktuell/Ufermatten---Testpflanzungen-im-Park/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Ufermatten-Testpflanzungen-im-Park/
+Redirect 301 /Infos/NaturaGart-Aktuell/Umweltfreundliche-Teichfolien-/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Umweltfreundliche-Teichfolien/
+Redirect 301 /Infos/NaturaGart-Aktuell/Unterwasserpflanzen-/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Unterwasserpflanzen/
+Redirect 301 /Infos/NaturaGart-Aktuell/Urlaub-im-Garten---Ideen-mit-dem-NaturaGart-Katalog/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Urlaub-im-Garten-Ideen-mit-dem-NaturaGart-Katalog/
+Redirect 301 /NaturaGart-Park/NaturaGart-Besuch/Tauchbasis-/ https://www.naturagart.de/NaturaGart-Park/NaturaGart-Besuch/Tauchbasis/
+Redirect 301 /NaturaGart-Park/NaturaGart-Park-/ https://www.naturagart.de/NaturaGart-Park/NaturaGart-Park/
+Redirect 301 /NaturaGart-Park/NaturaGart-Park-/Aktuell-im-NaturaGart-Park/ https://www.naturagart.de/NaturaGart-Park/NaturaGart-Park/Aktuell-im-NaturaGart-Park/
+Redirect 301 /NaturaGart-Park/NaturaGart-Park-/Fuehrungen/ https://www.naturagart.de/NaturaGart-Park/NaturaGart-Park/Fuehrungen/
+Redirect 301 /NaturaGart-Park/NaturaGart-Park-/Landschaft/ https://www.naturagart.de/NaturaGart-Park/NaturaGart-Park/Landschaft/
+Redirect 301 /NaturaGart-Park/NaturaGart-Park-/Pflanzen-im-Park/ https://www.naturagart.de/NaturaGart-Park/NaturaGart-Park/Pflanzen-im-Park/
+Redirect 301 /NaturaGart-Park/NaturaGart-Park-/Wildnis/ https://www.naturagart.de/NaturaGart-Park/NaturaGart-Park/Wildnis/
+Redirect 301 /NaturaGart-Park/NaturaGart/Presse/Aktuelle-Themen/Die-Teichbau-Profis-werden-40-/ https://www.naturagart.de/NaturaGart-Park/NaturaGart/Presse/Aktuelle-Themen/Die-Teichbau-Profis-werden-40/
+Redirect 301 /NaturaGart-Park/Veranstaltungen/Abendbuffet-an-der-Tempelbucht-/ https://www.naturagart.de/NaturaGart-Park/Veranstaltungen/Abendbuffet-an-der-Tempelbucht/
+Redirect 301 /NaturaGart-Park/Veranstaltungs-Videos/Verschiedene-Veranstaltungen/10-Jahre-Unternehmer-Fruehstueck-im-Kreis-Steinfurt---Begruessung-durch-Landrat-Dr-Sommer/ https://www.naturagart.de/NaturaGart-Park/Veranstaltungs-Videos/Verschiedene-Veranstaltungen/10-Jahre-Unternehmer-Fruehstueck-im-Kreis-Steinfurt-Begruessung-durch-Landrat-Dr-Sommer/
+Redirect 301 /NaturaGart-Park/Veranstaltungs-Videos/Verschiedene-Veranstaltungen/IHK-Nord-Westfalen---10-Jahre-Unternehmerfruehstueck-7-9-2021-bei-NaturaGart/ https://www.naturagart.de/NaturaGart-Park/Veranstaltungs-Videos/Verschiedene-Veranstaltungen/IHK-Nord-Westfalen-10-Jahre-Unternehmerfruehstueck-7-9-2021-bei-NaturaGart/
+Redirect 301 /Naturnah-wohnen/DecoGard/Aluboegen-blank/Alubogen-80-/ https://www.naturagart.de/Naturnah-wohnen/DecoGard/Aluboegen-blank/Alubogen-80/
+Redirect 301 /Naturnah-wohnen/DecoGard/Aluprofile-blank/Aluprofil-2-Nut-/ https://www.naturagart.de/Naturnah-wohnen/DecoGard/Aluprofile-blank/Aluprofil-2-Nut/
+Redirect 301 /Naturnah-wohnen/DecoGard/Aluprofile-blank/Aluprofil-4-Nut-/ https://www.naturagart.de/Naturnah-wohnen/DecoGard/Aluprofile-blank/Aluprofil-4-Nut/
+Redirect 301 /Naturnah-wohnen/DecoGard/Aluprofile-blank/Winkelprofil-30-/ https://www.naturagart.de/Naturnah-wohnen/DecoGard/Aluprofile-blank/Winkelprofil-30/
+Redirect 301 /Naturnah-wohnen/DecoGard/Winkelprofil-90-/ https://www.naturagart.de/Naturnah-wohnen/DecoGard/Aluprofile/Winkelprofil-90/
+Redirect 301 /Pflanzen/Fruehlingsblueher/Wild--und-Gartenkrokusse/ https://www.naturagart.de/Pflanzen/Fruehlingsblueher/Wild-und-Gartenkrokusse/
+Redirect 301 /Pflanzen/Fruehlingsblueher/Wild--und-Gartentulpen/ https://www.naturagart.de/Pflanzen/Fruehlingsblueher/Wild-und-Gartentulpen/
+Redirect 301 /Pflanzen/Gehoelze/Kletterpflanzen/Kletterpflanzen---Rankhilfen/ https://www.naturagart.de/Pflanzen/Gehoelze/Kletterpflanzen/Kletterpflanzen-Rankhilfen/
+Redirect 301 /Tauchpark/Zeiten-und-Preise/Oeffnungszeiten-/ https://www.naturagart.de/Tauchpark/Zeiten-und-Preise/Oeffnungszeiten/
+Redirect 301 /Teiche/Stege-und-Bruecken/Steg-Bruecke-oder-Plattform---die-richtige-Loesung-fuer-Ihren-Teich/ https://www.naturagart.de/Teiche/Stege-und-Bruecken/Steg-Bruecke-oder-Plattform-die-richtige-Loesung-fuer-Ihren-Teich/
+Redirect 301 /Teiche/Teich-planen---die-richtigen-Entscheidungen-vor-dem-Bau/ https://www.naturagart.de/Teiche/Teich-planen-die-richtigen-Entscheidungen-vor-dem-Bau/
+Redirect 301 /Videos/Besuchen-Geniessen-Feiern/Familien--und-Betriebsfeste/ https://www.naturagart.de/Videos/Besuchen-Geniessen-Feiern/Familien-und-Betriebsfeste/
+Redirect 301 /Videos/Besuchen-Geniessen-Feiern/NaturaGart-Park---Freizeit-Natur-und-Wasser/ https://www.naturagart.de/Videos/Besuchen-Geniessen-Feiern/NaturaGart-Park-Freizeit-Natur-und-Wasser/
+Redirect 301 /Videos/Klares-Wasser-wenig-Algen-im-Teich/Kurz-Info---Ihr-Weg-zu-klarem-Wasser/ https://www.naturagart.de/Videos/Klares-Wasser-wenig-Algen-im-Teich/Kurz-Info-Ihr-Weg-zu-klarem-Wasser/
+Redirect 301 /Videos/Klares-Wasser-wenig-Algen-im-Teich/Kurz-Info---So-nimmt-man-eine-Wasserprobe/ https://www.naturagart.de/Videos/Klares-Wasser-wenig-Algen-im-Teich/Kurz-Info-So-nimmt-man-eine-Wasserprobe/
+Redirect 301 /Videos/Klares-Wasser-wenig-Algen-im-Teich/Kurz-Info---Warum-braucht-man-Teich-Technik/ https://www.naturagart.de/Videos/Klares-Wasser-wenig-Algen-im-Teich/Kurz-Info-Warum-braucht-man-Teich-Technik/
+Redirect 301 /Videos/Klares-Wasser-wenig-Algen-im-Teich/Norbert-Jorek---So-sieht-ideales-Wasser-aus/ https://www.naturagart.de/Videos/Klares-Wasser-wenig-Algen-im-Teich/Norbert-Jorek-So-sieht-ideales-Wasser-aus/
+Redirect 301 /Videos/Lebensqualitaet-im-Garten/Naturnah-wohnen---Licht-im-Garten/ https://www.naturagart.de/Videos/Lebensqualitaet-im-Garten/Naturnah-wohnen-Licht-im-Garten/
+Redirect 301 /Videos/Messen-und-Seminare/Seminar-Teichpflege-/ https://www.naturagart.de/Videos/Messen-und-Seminare/Seminar-Teichpflege/
+Redirect 301 /Videos/NaturaGart-Nachrichten/Nachrichten-2022/NaturaGart---Das-war-2022/ https://www.naturagart.de/Videos/NaturaGart-Nachrichten/Nachrichten-2022/NaturaGart-Das-war-2022/
+Redirect 301 /Videos/NaturaGart-Tauchpark/NaturaGart-Unterwasserpark---Sichtweiten-10-20-m/ https://www.naturagart.de/Videos/NaturaGart-Tauchpark/NaturaGart-Unterwasserpark-Sichtweiten-10-20-m/
+Redirect 301 /Videos/Naturschutz-und-Umweltschutz/NaturaGart-und-Naturschutz---Ein-Blick-zurueck-erklaert-das-Ziel/ https://www.naturagart.de/Videos/Naturschutz-und-Umweltschutz/NaturaGart-und-Naturschutz-Ein-Blick-zurueck-erklaert-das-Ziel/
+Redirect 301 /Videos/Naturschutz-und-Umweltschutz/Umweltschutz---Energiesparende-Pumpen/ https://www.naturagart.de/Videos/Naturschutz-und-Umweltschutz/Umweltschutz-Energiesparende-Pumpen/
+Redirect 301 /Videos/Teiche-richtig-bauen/Ideale-Schwimm--Fisch--und-Naturteiche/ https://www.naturagart.de/Videos/Teiche-richtig-bauen/Ideale-Schwimm-Fisch-und-Naturteiche/
+Redirect 301 /Videos/Teiche-richtig-bauen/Teichfolie-panzern-/ https://www.naturagart.de/Videos/Teiche-richtig-bauen/Teichfolie-panzern/
+Redirect 301 /Videos/Teiche-richtig-bauen/Uferband-/ https://www.naturagart.de/Videos/Teiche-richtig-bauen/Uferband/
+Redirect 301 /Videos/Teiche-richtig-planen/Norbert-Jorek---Teichbau-richtig-organisieren/ https://www.naturagart.de/Videos/Teiche-richtig-planen/Norbert-Jorek-Teichbau-richtig-organisieren/
+Redirect 301 /Videos/Teiche-richtig-planen/Teiche-richtig-planen-/ https://www.naturagart.de/Videos/Teiche-richtig-planen/Teiche-richtig-planen/
+Redirect 301 /Videos/Teichfiltertechnik/Klares-Wasser-im-Teich---Skimmer/ https://www.naturagart.de/Videos/Teichfiltertechnik/Klares-Wasser-im-Teich-Skimmer/
+Redirect 301 /Videos/Teichpflege/Fruehling-am-Teich---Laub-entfernen/ https://www.naturagart.de/Videos/Teichpflege/Fruehling-am-Teich-Laub-entfernen/
+Redirect 301 /Videos/Teichpflege/Teiche-im-Winter-/ https://www.naturagart.de/Videos/Teichpflege/Teiche-im-Winter/
+Redirect 301 /Videos/Teichpumpen-Elektro-Leitungen/NaturaGart-Gartenlicht---Wechsel-des-Leuchtmittels/ https://www.naturagart.de/Videos/Teichpumpen-Elektro-Leitungen/NaturaGart-Gartenlicht-Wechsel-des-Leuchtmittels/
+Redirect 301 /Videos/Videos-der-Woche/Videos-der-Woche---2025/ https://www.naturagart.de/Videos/Videos-der-Woche/Videos-der-Woche-2025/
+Redirect 301 /Teichtechnik/Teichtechnik-Produkte/Filtrtechnik-fuer-Teiche/ https://www.naturagart.de/Teichtechnik/Teichtechnik-Produkte/Filtertechnik-fuer-Teiche/
+Redirect 301 /Teichtechnik/Teichtechnik-Produkte/Filtrtechnik-fuer-Teiche/Anschluesse-Verbinder/ https://www.naturagart.de/Teichtechnik/Teichtechnik-Produkte/Filtertechnik-fuer-Teiche/Anschluesse-Verbinder/
+Redirect 301 /Teichtechnik/Teichtechnik-Produkte/Filtrtechnik-fuer-Teiche/Filter-Module/ https://www.naturagart.de/Teichtechnik/Teichtechnik-Produkte/Filtertechnik-fuer-Teiche/Filter-Module/
+Redirect 301 /Teichtechnik/Teichtechnik-Produkte/Filtrtechnik-fuer-Teiche/Filterschaeume-Matten/ https://www.naturagart.de/Teichtechnik/Teichtechnik-Produkte/Filtertechnik-fuer-Teiche/Filterschaeume-Matten/
+Redirect 301 /Teichtechnik/Teichtechnik-Produkte/Filtrtechnik-fuer-Teiche/Komplettfilter/ https://www.naturagart.de/Teichtechnik/Teichtechnik-Produkte/Filtertechnik-fuer-Teiche/Komplettfilter/
+Redirect 301 /Teichtechnik/Teichtechnik-Produkte/Filtrtechnik-fuer-Teiche/Ersatzteile/ https://www.naturagart.de/Teichtechnik/Teichtechnik-Produkte/Filtertechnik-fuer-Teiche/Ersatzteile/
+Redirect 301 /Naturnah-wohnen/Dach-Sanierung/ https://www.naturagart.de/Naturnah-wohnen/Der-einfachste-Weg-zur-Dachbegruenung/
+Redirect 301 /Naturnah-wohnen/DecoGard/Ideen-fuer-mehr-Lebensqualitaet/Komplett-Bausaetze/ https://www.naturagart.de/Naturnah-wohnen/DecoGard/Gartenkonstruktionen/Komplett-Bausaetze/
+Redirect 301 /Naturnah-wohnen/DecoGard/Ideen-fuer-mehr-Lebensqualitaet/Pergola-und-Sitzplatz-Ideen/ https://www.naturagart.de/Naturnah-wohnen/DecoGard/Gartenkonstruktionen/Pergola-und-Sitzplatz-Ideen/
+Redirect 301 /Naturnah-wohnen/DecoGard/Ideen-fuer-mehr-Lebensqualitaet/Rankhilfen-fuer-Kletterpflanzen/ https://www.naturagart.de/Naturnah-wohnen/DecoGard/Gartenkonstruktionen/Rankhilfen-fuer-Kletterpflanzen/
+Redirect 301 /Naturnah-wohnen/DecoGard/Ideen-fuer-mehr-Lebensqualitaet/Rosenboegen-und-Laubengaenge/ https://www.naturagart.de/Naturnah-wohnen/DecoGard/Gartenkonstruktionen/Rosenboegen-und-Laubengaenge/
+Redirect 301 /Naturnah-wohnen/Grundkonzept/ https://www.naturagart.de/Naturnah-wohnen/Der-einfachste-Weg-zur-Dachbegruenung/Das-Wichtigste-ueber-Dachbegruenung/
+Redirect 301 /Naturnah-wohnen/Selbstbausystem/ https://www.naturagart.de/Naturnah-wohnen/Der-einfachste-Weg-zur-Dachbegruenung/
+
+# ============================================================
+# NaturaGart � URL-Bereinigung nach Relaunch (Batch 2 und 3)
+# Automatische Korrekturen: Doppel-/Mehrfach-Bindestriche und
+# abschlie�ende Bindestriche in URLs ? 301-Weiterleitungen
+# Generiert: 2026-04-19 | 10 Regeln
+# ============================================================
+
+Redirect 301 /Infos/Gutscheine-und-Geschenk-Ideen/Buecher-Anleitungen---Fachwissen-rund-um-Teiche-Wasserpflanzen-Natur-verschenken/ https://www.naturagart.de/Infos/Gutscheine-und-Geschenk-Ideen/Buecher-Anleitungen-Fachwissen-rund-um-Teiche-Wasserpflanzen-Natur-verschenken/
+Redirect 301 /Infos/NaturaGart-Aktuell/Arbeitsmappe-Teiche-/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Arbeitsmappe-Teiche/
+Redirect 301 /Infos/NaturaGart-Aktuell/Die-Teich--und-Gartenmesse/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Die-Teich-und-Gartenmesse/
+Redirect 301 /Infos/NaturaGart-Aktuell/Kein-Gartenteich-ohne-Pflanzen---Teil-3/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Kein-Gartenteich-ohne-Pflanzen-Teil-3/
+Redirect 301 /Infos/NaturaGart-Aktuell/Teichfenster---Einblicke-in-die-Unterwasserwelt/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Teichfenster-Einblicke-in-die-Unterwasserwelt/
+Redirect 301 /NaturaGart-Park/NaturaGart-Park-/Landschaft/Schlucht-/ https://www.naturagart.de/NaturaGart-Park/NaturaGart-Park/Landschaft/Schlucht/
+Redirect 301 /NaturaGart-Park/NaturaGart/Stellenangebote/Hilfskraft-Teich--und-Tierpflege-m-w-d/ https://www.naturagart.de/NaturaGart-Park/NaturaGart/Stellenangebote/Hilfskraft-Teich-und-Tierpflege-m-w-d/
+Redirect 301 /Videos/Messen-und-Seminare/NaturaGart-Treff-22--23-3-2019/ https://www.naturagart.de/Videos/Messen-und-Seminare/NaturaGart-Treff-22-23-3-2019/
+
+# ============================================================
+# NaturaGart � URL-Bereinigung nach Relaunch (Ads Ziele)
+# Automatische Korrekturen: Doppel-/Mehrfach-Bindestriche und
+# abschlie�ende Bindestriche in URLs ? 301-Weiterleitungen
+# Generiert: 2026-04-19 | 4 Regeln
+# ============================================================
+Redirect 301 /Teiche/Ueber-Teiche/Teichplanung/Bauanleitungen-fuer-Teiche/ https://www.naturagart.de/Teiche/Ueber-Gartenteiche/Bauanleitungen-fuer-Teiche/
+Redirect 301 /Teiche/Gartenteich-Typen/Schwimmteich/ https://www.naturagart.de/Teiche/Komplett-Bausaetze-Systemloesungen-fuer-Teiche/Schwimmteich-Systeme/
+Redirect 301 /Teiche/Gartenteich-Typen/Quelle-mit-Bach/ https://www.naturagart.de/Teiche/Komplett-Bausaetze-Systemloesungen-fuer-Teiche/Quelle-Bachlauf-bewegtes-Wasser-im-Garten/
+Redirect 301 /Teiche/Teich-Abdichtung/Teichfolie/ https://www.naturagart.de/Teiche/Teichabdichtung/Teichfolie/
+
+# ============================================================
+# NaturaGart � URL-Bereinigung nach Relaunch (Batch 2)
+# Automatische Korrekturen: Doppel-/Mehrfach-Bindestriche und
+# abschlie�ende Bindestriche in URLs ? 301-Weiterleitungen
+# Generiert: 2026-04-20 | 3 Regeln
+# ============================================================
+Redirect 301 /NaturaGart-Park/NaturaGart-Park-/Landschaft/Schlucht-/ https://www.naturagart.de/NaturaGart-Park/NaturaGart-Park/Landschaft/Schlucht/
+Redirect 301 /NaturaGart-Park/NaturaGart/Stellenangebote/Elektriker---Elektroniker-m-w-d/ https://www.naturagart.de/NaturaGart-Park/NaturaGart/Stellenangebote/Elektriker-Elektroniker-m-w-d/
+Redirect 301 /Teiche/Ueber-Teiche/Teichplanung/Teichbau-Seminar/ https://www.naturagart.de/Teiche/Ueber-Gartenteiche/Teichbau-Seminar/
+Redirect 301 /Freiland-Moebel/ https://www.naturagart.de/
+Redirect 301 /Infos/NaturaGart-Aktuell/Cafe-Seerose-/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Cafe-Seerose/
+Redirect 301 /Infos/NaturaGart-Aktuell/Teich--und-Gartenausstellung/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Teich-und-Gartenausstellung/
+Redirect 301 /Infos/NaturaGart-Aktuell/Urlaubs-Gaerten---Garten-Urlaub/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Urlaubs-Gaerten-Garten-Urlaub/
+Redirect 301 /Naturnah-wohnen/DecoGard/Winkelprofil-90-/ https://www.naturagart.de/Naturnah-wohnen/DecoGard/Winkelprofil-90/
+Redirect 301 /Infos/NaturaGart-Aktuell/Teiche-planen-bauen-pflegen---Tipp-13/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Teiche-planen-bauen-pflegen-Tipp-13/
+Redirect 301 /Infos/NaturaGart-Aktuell/Teiche-planen-bauen-pflegen---Tipp-15/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Teiche-planen-bauen-pflegen-Tipp-15/
+
+# ============================================================
+# NaturaGart � URL-Bereinigung nach Relaunch (Batch 2)
+# Automatische Korrekturen: Doppel-/Mehrfach-Bindestriche und
+# abschlie�ende Bindestriche in URLs ? 301-Weiterleitungen
+# Generiert: 2026-04-29 |11 Regeln
+# ============================================================
+Redirect 301 /Infos/NaturaGart-Aktuell/Das-Abdichtungs-Konzept---Sicherung-in-der-Bauphase/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Das-Abdichtungs-Konzept-Sicherung-in-der-Bauphase/
+Redirect 301 /Infos/NaturaGart-Aktuell/NaturaGart-Teiche-planen-bauen-pflegen---Tipp-8/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/NaturaGart-Teiche-planen-bauen-pflegen-Tipp-8/
+Redirect 301 /Infos/NaturaGart-Aktuell/NaturaGart-Teichfolie---Hintergrund-Info-3/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/NaturaGart-Teichfolie-Hintergrund-Info-3/
+Redirect 301 /Infos/NaturaGart-Aktuell/NaturaGart-Teichfolie---Hintergrund-Info-5/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/NaturaGart-Teichfolie-Hintergrund-Info-5/
+Redirect 301 /Infos/NaturaGart-Aktuell/Tauchkurstermine-2012-fuer-International-Aquanautics-Club-OWD--CMAS/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Tauchkurstermine-2012-fuer-International-Aquanautics-Club-OWD-CMAS/
+Redirect 301 /NaturaGart-Park/NaturaGart/Stellenangebote/Hauswirtschafter-in-m-w-d-fuer-den-Geschaefts--und-Privathaushalt/ https://www.naturagart.de/NaturaGart-Park/NaturaGart/Stellenangebote/Hauswirtschafter-in-m-w-d-fuer-den-Geschaefts-und-Privathaushalt/
+Redirect 301 /Videos/Messen-und-Seminare/NaturaGart-Treff-4--5-9-2015/ https://www.naturagart.de/Videos/Messen-und-Seminare/NaturaGart-Treff-4-5-9-2015/
+Redirect 301 /Videos/Teiche-richtig-planen/Norbert-Jorek---Nachhaltige-Bauweise-fuer-Teiche/ https://www.naturagart.de/Videos/Teiche-richtig-planen/Norbert-Jorek-Nachhaltige-Bauweise-fuer-Teiche/
+Redirect 301 /Naturnah-wohnen/DecoGard/Winkelprofil-60-/ https://www.naturagart.de/Naturnah-wohnen/DecoGard/Aluprofile/Winkelprofil-60/
+Redirect 301 /Naturnah-wohnen/DecoGard/Winkelprofil-90-/ https://www.naturagart.de/Naturnah-wohnen/DecoGard/Aluprofile/Winkelprofil-90/
+Redirect 301 /Naturnah-wohnen/Verbindungstechnik/ https://www.naturagart.de/Naturnah-wohnen/DecoGard/Montagehilfen-und-Zubehoer/
+
+# ============================================================
+# NaturaGart � URL-Bereinigung nach Relaunch 
+# Automatische Korrekturen: Doppel-/Mehrfach-Bindestriche und
+# abschlie�ende Bindestriche in URLs ? 301-Weiterleitungen
+# Generiert: 2026-05-18 |7 Regeln
+# ============================================================
+Redirect 301 /Teichtechnik/Teichfilter---Beste-Sichtweite-im-Teich/ https://www.naturagart.de/Teichtechnik/Teichfilter/
+Redirect 301 /shop/Pflanzen/Blumenzwiebeln/Narzissen/ https://www.naturagart.de/Pflanzen/Fruehlingsblueher/Narzissen/
+Redirect 301 /shop/Pflanzen/Blumenzwiebeln/Herbstzwiebeln-Diverses/ https://www.naturagart.de/Pflanzen/Fruehlingsblueher/Verschiedene-Herbstzwiebeln/
+Redirect 301 /shop/Pflanzen/Blumenzwiebeln/Zwiebel-Mischungen/ https://www.naturagart.de/Pflanzen/Fruehlingsblueher/Zwiebel-Mischungen/
+Redirect 301 /Infos/NaturaGart-Aktuell/Kein-Gartenteich-ohne-Pflanzen---Teil-4/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Kein-Gartenteich-ohne-Pflanzen-Teil-4/
+Redirect 301 /Infos/NaturaGart-Aktuell/NaturaGart-Teich---Gartenmesse https://www.naturagart.de/Infos/NaturaGart-Aktuell/NaturaGart-Teich-Gartenmesse/
+Redirect 301 /Infos/NaturaGart-Aktuell/Teiche-planen-bauen-pflegen---Tipp-5/ https://www.naturagart.de/Infos/NaturaGart-Aktuell/Teiche-planen-bauen-pflegen-Tipp-5/

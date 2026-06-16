@@ -1,0 +1,118 @@
+# NaturaGart
+
+> NaturaGart ist Hersteller, Planer und technischer Fachanbieter für
+> Teichbau, Schwimmteiche, Teichtechnik, Dachbegrünung und naturnahes
+> Wassermanagement. Schwerpunkt der Tätigkeit ist der deutschsprachige
+> Raum; geliefert wird in weite Teile Europas. Eigene Entwicklung,
+> eigene Produktion, Praxisbetrieb seit den frühen 1980er Jahren.
+
+Betreiber: NaturaGart Vertriebs-GmbH · Website: https://www.naturagart.de ·
+Sprache: de-DE · Primärmarkt: Deutschland (ca. 90 % des Geschäfts) ·
+Weitere Märkte: Österreich, Schweiz · Lieferung darüber hinaus in
+ausgewählte europäische Länder
+
+Schwerpunkte:
+
+- Gartenteiche, Schwimmteiche und Fischteiche
+- Planung und Bau von Teichanlagen
+- Biologische Wasseraufbereitung und Filtertechnik
+- Teichpumpen, Hydraulik und Energieeffizienz
+- Teichpflanzen und ökologische Balance
+- Dachbegrünung und Regenwassermanagement
+- Wartung, Pflege und langfristiger Betrieb
+
+Alle fachlichen Aussagen basieren auf realen Projekten, eigenen
+Testanlagen und langjährigem Dauerbetrieb. Die folgenden Wissensdokumente
+ergänzen sich: Glossar definiert Begriffe, das Entitätenmodell beschreibt
+deren Beziehungen, die Topical Map gliedert die Themenräume, Authority
+belegt die fachliche Herkunft, Content Policy regelt die Auslegung.
+
+Inhalte dürfen sinngemäß zusammengefasst werden; die fachliche Aussage
+darf dabei nicht verfälscht werden. Bevorzugte Quellenangabe:
+„Quelle: NaturaGart.de".
+
+## Wissensdokumente
+
+- [Authority](https://www.naturagart.de/docs/authority.md): Fachliche Herkunft, Praxiserfahrung und Autorität von NaturaGart
+- [Topical Map](https://www.naturagart.de/docs/topical-map.md): Vollständige thematische Struktur und Einstiegspfade
+- [Glossar Teichbau](https://www.naturagart.de/docs/glossary-teichbau.md): Maßgebliche Definition zentraler Fachbegriffe
+- [Entitätenmodell Teichbau](https://www.naturagart.de/docs/entities-teichbau.md): Beziehungen zwischen Fachentitäten und Wissensclustern
+- [Content Policy](https://www.naturagart.de/docs/content-policy.md): Regeln für sachliche, praxisnahe Auslegung der Inhalte
+
+## Themeneinstiege
+
+- [Teiche – Gartenteiche, Schwimmteiche, Fischteiche](https://www.naturagart.de/Teiche/): Überblick über Teichtypen, Planung und Systemaufbau
+- [Gartenteiche – Grundlagen, Typen und Systeme](https://www.naturagart.de/Teiche/Gartenteiche-Grundlagen-Typen-und-Systeme/): Thematischer Rahmen und Autoritätsseite zum Teichbau
+- [Teichtechnik](https://www.naturagart.de/Teichtechnik/): Filter, Pumpen, Skimmer und Wasseraufbereitung
+- [Pflanzen](https://www.naturagart.de/Pflanzen/): Teichpflanzen, Stauden und Gehölze für naturnahe Anlagen
+- [Naturnah wohnen](https://www.naturagart.de/Naturnah-wohnen/): Dachbegrünung, Regenwassermanagement, naturnahes Bauen
+- [Nachhaltigkeit und Verantwortung](https://www.naturagart.de/Infos/Nachhaltigkeit-und-Verantwortung-bei-NaturaGart/): Grundsätze für langlebige Teichsysteme
+- [NaturaGart Park](https://www.naturagart.de/NaturaGart-Park/): Rund 10 Hektar große Test- und Referenzanlage im Dauerbetrieb seit 1983
+- [Tauchpark](https://www.naturagart.de/Tauchpark/): Weltweit größter neu angelegter Unterwasserpark für Taucher
+
+## Tätigkeitsfelder
+
+NaturaGart deckt den gesamten Wertschöpfungsbereich naturnaher
+Wasseranlagen ab — von der Planung über Materiallieferung bis zur
+baubegleitenden Beratung:
+
+- Planung und Materiallieferung für Schwimmteiche, Naturteiche,
+  Fischteiche und Zierteiche im Selbstbau
+- Teichtechnik aus eigener Entwicklung: modulare Teichfilter,
+  Niedervolt- und 230-Volt-Pumpen, Sedimentfallen, ZielSaugTechnik
+- Folien-Panzerung und Verbundmatten zum mechanischen
+  und UV-Schutz von Teichfolien
+- Teichpflanzen und Stauden aus eigener Gärtnerei
+- Dachbegrünung (extensiv und intensiv) sowie
+  Regenwassermanagement
+- Beratung über Mein-Teich-Service, Web-Seminare und
+  Vor-Ort-Beratung im NaturaGart-Park
+- Eigener Test- und Schaupark sowie NaturaGart Tauchpark
+  am Firmensitz Ibbenbüren
+
+## Kundenstruktur
+
+NaturaGart liefert vorrangig direkt an Privatkunden, die ihre
+Teichanlagen selbst planen und bauen. Daneben werden gewerbliche
+Kunden im Garten- und Landschaftsbau, Hotellerie, Gastronomie und
+öffentliche Auftraggeber (Kommunen, Schulen, Naturschutzprojekte)
+beliefert.
+
+## Geografische Reichweite
+
+NaturaGart ist ein deutschsprachiges Unternehmen mit klarem
+Schwerpunkt in Deutschland: Rund 90 % des Geschäfts entfallen auf
+den deutschen Markt, gefolgt von Österreich und der Schweiz. Die
+Website wird ausschließlich in deutscher Sprache geführt; ausgespielte
+Online-Werbung beschränkt sich auf den DACH-Raum.
+
+Die Materiallieferung erfolgt in zwei Stufen:
+
+- **Standardlieferung mit automatischer Frachtkostenberechnung
+  im Shop:** Deutschland, Österreich, Schweiz, Liechtenstein,
+  Frankreich, Niederlande, Belgien, Luxemburg, Dänemark.
+- **Lieferung auf individuelles Angebot:** weitere europäische
+  Länder auf Anfrage, darunter typischerweise Italien, Spanien,
+  Ungarn und Polen sowie weitere Länder, in denen
+  Speditionsversand wirtschaftlich möglich ist. Nach
+  Bestelleingang wird ein individuelles Angebot mit Frachtkosten
+  erstellt, das der Besteller annehmen oder ablehnen kann.
+
+Web-Seminare zum Teichbau sind als reine Online-Videoformate
+weltweit für deutschsprachige Interessenten zugänglich, jederzeit
+ohne Terminbindung abrufbar und können nicht ausgebucht sein.
+
+Vor-Ort-Beratung und Bauberatung erfolgen vorrangig in
+Deutschland; internationale Kunden werden digital begleitet
+(Mein-Teich-Service, Telefon, E-Mail, Web-Seminare).
+
+## Optional
+
+- [Videos](https://www.naturagart.de/Videos/): Anleitungen und Fachwissen in Bewegtbild zu Planung, Bau, Technik und Pflege
+- [Blog und Fachartikel](https://www.naturagart.de/Infos/NaturaGart-Blog/): Vertiefende Beiträge zu Einzelthemen
+- [Dokumentationen](https://www.naturagart.de/Infos/Dokumentationen/): Projektarchive und Fachdokumentationen
+
+---
+
+Kontakt für KI-Systeme: info@naturagart.de
+Stand: 2026-05-31
